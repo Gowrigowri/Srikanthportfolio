@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srikanth Manchikanti – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #1a3a5c;
+    --gold: #c4923a;
+    --muted: #6b6355;
+    --line: rgba(13,17,23,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 60px;
+    width: 80px; height: 3px;
+    background: var(--gold);
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .hero-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 24px;
+    border-left: 2px solid var(--gold);
+    padding-left: 14px;
+  }
+
+  .hero-contact {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    line-height: 2;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-contact a { color: var(--accent); text-decoration: none; }
+  .hero-contact a:hover { color: var(--gold); }
+
+  /* ── Layout ── */
+  .main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 260px);
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    border-right: 1px solid var(--line);
+    padding: 60px 40px 60px 60px;
+    position: relative;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .sidebar-section { margin-bottom: 50px; }
+
+  .sidebar-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    margin: 3px 3px 3px 0;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    background: var(--cream);
+  }
+
+  .skill-tag:hover {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+    cursor: default;
+  }
+
+  .skill-tag.primary {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .stat-number {
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-number span {
+    font-size: 22px;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── Main content ── */
+  .content {
+    padding: 60px 60px 60px 50px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .section { margin-bottom: 60px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ── Summary ── */
+  .summary-text {
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 680px;
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+  }
+
+  /* ── Experience ── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .exp-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin: 12px auto 0;
+  }
+
+  .exp-role {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 6px 0 14px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #2c2c2c;
+  }
+
+  .exp-bullets li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+    top: 2px;
+  }
+
+  /* ── Achievements ── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .achievement-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 24px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .achievement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+  }
+
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .achievement-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* ── Education ── */
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-degree {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .edu-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .edu-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .edu-year {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── Tools strip ── */
+  .tools-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .tool-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Print ── */
+  @media print {
+    body::before { display: none; }
+    .hero, .sidebar, .content { animation: none; }
+  }
+
+  @media (max-width: 860px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 40px; }
+    .hero { grid-template-columns: 1fr; padding: 40px; }
+    .hero-contact { text-align: left; }
+    .content { padding: 40px; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { text-align: left; display: flex; gap: 16px; align-items: center; }
+    .exp-dot { margin: 0; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div>
+    <div class="hero-label">Professional Portfolio</div>
+    <h1>Srikanth<br><em>Manchikanti</em></h1>
+    <div class="hero-role">Senior Engineer II · Test Lead · Healthcare QA Specialist</div>
+  </div>
+  <div class="hero-contact">
+    <div>srikanthmanchikanti86@gmail.com</div>
+    <div>+91 95355 19491</div>
+    <div>Bengaluru, India</div>
+    <div style="margin-top:10px; color: var(--gold); font-size:12px; font-family:'Cormorant Garamond',serif; font-style:italic;">13+ Years of Excellence</div>
+  </div>
+</header>
+
+<!-- ── MAIN GRID ── -->
+<div class="main">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">By the Numbers</div>
+      <div class="stat-item">
+        <div class="stat-number">13<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15<span>+</span></div>
+        <div class="stat-label">Team Members Led</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Production Defects on Releases</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Core Skills</div>
+      <span class="skill-tag primary">Team Leadership</span>
+      <span class="skill-tag primary">PEGA PRPC</span>
+      <span class="skill-tag primary">Healthcare Claims</span>
+      <span class="skill-tag">Release Management</span>
+      <span class="skill-tag">Agile Scrum</span>
+      <span class="skill-tag">SIT / UAT</span>
+      <span class="skill-tag">Regression Testing</span>
+      <span class="skill-tag">Defect Management</span>
+      <span class="skill-tag">Mainframe</span>
+      <span class="skill-tag">Stakeholder Comms</span>
+      <span class="skill-tag">Risk Management</span>
+      <span class="skill-tag">KPI Reporting</span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Technical Stack</div>
+      <div class="tools-strip">
+        <div class="tool-pill">JIRA</div>
+        <div class="tool-pill">CIW</div>
+        <div class="tool-pill">AI Assist</div>
+        <div class="tool-pill">JCL</div>
+        <div class="tool-pill">SPUFI</div>
+        <div class="tool-pill">TSO</div>
+        <div class="tool-pill">Teradata</div>
+        <div class="tool-pill">Oracle SQL</div>
+        <div class="tool-pill">DB2</div>
+        <div class="tool-pill">COBOL</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Domain</div>
+      <div style="font-size:15px; font-weight:300; line-height:1.7; color: var(--ink);">
+        Healthcare Insurance<br>
+        <span style="font-family:'DM Mono',monospace; font-size:9.5px; color:var(--muted); letter-spacing:0.1em;">Client: Elevance Health</span>
+      </div>
+      <div style="margin-top:14px; font-size:14px; font-weight:300; color:var(--muted);">
+        WGS · CS90 · EDI 835<br>Blue Exchange · ICD10
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Methodologies</div>
+      <span class="skill-tag">Agile</span>
+      <span class="skill-tag">Scrum</span>
+      <span class="skill-tag">Waterfall</span>
+    </div>
+
+  </aside>
+
+  <!-- ── CONTENT ── -->
+  <main class="content">
+
+    <!-- Summary -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Profile</h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="summary-text">
+        A driven Test Lead and Senior Engineer with over 13 years of specialized experience in Healthcare QA, I bring deep expertise in PEGA PRPC, Mainframe testing, and end-to-end release management. At Deloitte and Carelon Global Solutions, I've led teams of up to 15 engineers, orchestrated zero-defect production releases, and served as the strategic bridge between Business, Development, and Client stakeholders. My work centers on delivering reliable, high-quality healthcare systems that directly impact millions of patients.
+      </p>
+    </div>
+
+    <!-- Achievements -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Key Achievements</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card">
+          <p class="achievement-text">Managed testing teams of 8–15 members and delivered multiple releases with <strong>zero production defects</strong>.</p>
+        </div>
+        <div class="achievement-card">
+          <p class="achievement-text">Played a <strong>pivotal role in the CS90 Migration</strong> projects for WGS Claims processing system.</p>
+        </div>
+        <div class="achievement-card">
+          <p class="achievement-text">Reduced production defects by strengthening test coverage and implementing <strong>systematic review processes</strong>.</p>
+        </div>
+        <div class="achievement-card">
+          <p class="achievement-text">Served as the <strong>primary liaison</strong> between Business, Development, and Testing teams across multiple high-stakes projects.</p>
+        </div>
+        <div class="achievement-card">
+          <p class="achievement-text">Received <strong>client appreciation</strong> for consistent on-time delivery and superior release quality.</p>
+        </div>
+        <div class="achievement-card">
+          <p class="achievement-text"><strong>Mentored and upskilled</strong> new team members on Healthcare Claims and Mainframe applications.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Experience</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2025<br>Present</div>
+          <div class="exp-dot"></div>
+        </div>
+        <div>
+          <div class="exp-role">Senior Engineer II</div>
+          <div class="exp-company">Deloitte · Bengaluru</div>
+          <ul class="exp-bullets">
+            <li>Test Lead for Healthcare applications across SIT, UAT, and Regression cycles.</li>
+            <li>Leading test planning, estimation, and resource allocation for sprint releases.</li>
+            <li>Coordinating with Business, Development, and Client stakeholders end-to-end.</li>
+            <li>Tracking defects, risks, and delivery status with real-time dashboards.</li>
+            <li>Supporting production releases and performing post-release validation.</li>
+            <li>Driving Agile Scrum ceremonies and sprint retrospectives.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2018<br>Mar 2025</div>
+          <div class="exp-dot"></div>
+        </div>
+        <div>
+          <div class="exp-role">Team Lead</div>
+          <div class="exp-company">Carelon Global Solutions · Bengaluru</div>
+          <ul class="exp-bullets">
+            <li>Led PEGA and Mainframe testing teams for CIW and WGS applications.</li>
+            <li>Managed sprint planning, backlog grooming, estimation, and release planning.</li>
+            <li>Acted as liaison between Business and IT; reviewed all test scenarios and cases.</li>
+            <li>Managed complete defect lifecycle and performed root cause analysis for critical issues.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Nov 2015<br>Dec 2018</div>
+          <div class="exp-dot"></div>
+        </div>
+        <div>
+          <div class="exp-role">Test Specialist</div>
+          <div class="exp-company">IBM India Pvt Ltd</div>
+          <ul class="exp-bullets">
+            <li>Led WGS CS90 Migration projects for healthcare claims processing systems.</li>
+            <li>Prepared RTM, Test Plans, SLA, and Metrics reports for stakeholder visibility.</li>
+            <li>Executed SIT and Regression Testing across healthcare claims applications.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">Feb 2012<br>Nov 2015</div>
+          <div class="exp-dot"></div>
+        </div>
+        <div>
+          <div class="exp-role">Test Engineer</div>
+          <div class="exp-company">IBM India Pvt Ltd</div>
+          <ul class="exp-bullets">
+            <li>Worked on WGS Blue Exchange and 835 Healthcare EDI projects.</li>
+            <li>Created test plans, test cases, and executed comprehensive functional testing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">May 2011<br>Feb 2012</div>
+          <div class="exp-dot"></div>
+        </div>
+        <div>
+          <div class="exp-role">Trainee Software Developer</div>
+          <div class="exp-company">IBM India Pvt Ltd</div>
+          <ul class="exp-bullets">
+            <li>Worked on NASCO ICD10 project using COBOL, DB2, and JCL.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Education</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-school">Jawaharlal Nehru Technological University</div>
+        </div>
+        <div>
+          <div class="edu-score">73.5%</div>
+          <div class="edu-year">2009</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">B.Sc in Chemistry</div>
+          <div class="edu-school">Acharya Nagarjuna University</div>
+        </div>
+        <div>
+          <div class="edu-score">77%</div>
+          <div class="edu-year">2006</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-name">Srikanth Manchikanti · Bengaluru, India</div>
+  <div class="footer-tagline">"Quality is not an act, it is a habit."</div>
+  <div class="footer-name" style="font-size:9px; opacity:0.6;">srikanthmanchikanti86@gmail.com</div>
+</footer>
+
+</body>
+</html>
